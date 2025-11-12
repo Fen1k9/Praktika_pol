@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Партнеры «Мастер Пол»</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: white;
+        }
+        .header {
+            background: #F4E8D3;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo {
+            height: 50px;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .add-btn {
+            background: #67BA80;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .partner-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+        .partner-card {
+            background: #F4E8D3;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .partner-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .partner-type {
+            color: #666;
+            font-size: 14px;
+        }
+        .partner-name {
+            font-weight: 600;
+            font-size: 18px;
+        }
+        .discount-badge {
+            background: #67BA80;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+        .director-name, .partner-phone {
+            margin-bottom: 6px;
+        }
+        .partner-rating {
+            font-weight: 500;
+        }
+        .footer {
+            text-align: center;
+        }
+        .history-btn {
+            background: #F4E8D3;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo-title">
+            <img src="{% static 'logo.png' %}" alt="Логотип" class="logo">
+            <h1>Партнеры «Мастер Пол»</h1>
+        </div>
+        <button class="add-btn">+ Добавить партнера</button>
+    </div>
+
+    <div class="container">
+        <div class="partner-grid">
+            {% for item in partners_data %}
+            <div class="partner-card">
+                <div class="partner-header">
+                    <div>
+                        <div class="partner-type">{{ item.partner.partner_type }}</div>
+                        <div class="partner-name">{{ item.partner.name }}</div>
+                    </div>
+                    <div class="discount-badge">{{ item.discount }}%</div>
+                </div>
+                <div class="director-name">{{ item.partner.director_full_name }}</div>
+                <div class="partner-phone">{{ item.partner.phone }}</div>
+                <div class="partner-rating">Рейтинг: {{ item.partner.rating }}</div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="footer">
+            <button class="history-btn">Просмотреть историю продаж</button>
+        </div>
+    </div>
+</body>
+</html>
