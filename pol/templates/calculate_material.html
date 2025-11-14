@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Расчет материала - «Мастер Пол»</title>
+    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: white;
+        }
+        .header {
+            background: #F4E8D3;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo {
+            height: 40px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .form-section {
+            background: #F9F5ED;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .form-input, .form-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .btn-calculate {
+            background: #67BA80;
+            color: white;
+        }
+        .btn-back {
+            background: #F4E8D3;
+            color: #333;
+            margin-left: 10px;
+        }
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .result-section {
+            background: #E8F5E8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+            text-align: center;
+        }
+        .result-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2E7D32;
+            margin: 10px 0;
+        }
+        .formula-info {
+            background: #E3F2FD;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .error {
+            color: #C62828;
+            background: #FFEBEE;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="{% static 'logo.png' %}" alt="Логотип" class="logo">
+        <h1>«Мастер Пол» - Расчет материала</h1>
+    </div>
+
+    <div class="container">
+        <!-- Информация о формуле расчета -->
+        <div class="formula-info">
+            <strong>Формула расчета:</strong><br>
+            Материал = ceil( (Параметр1 × Параметр2 × КоэффициентТипа × КоличествоПродукции) / (1 - ПроцентБрака) )
+        </div>
+
+        {% if form.errors %}
+        <div class="error">
+            <strong>Ошибки в форме:</strong>
+            {% for field, errors in form.errors.items %}
+                {% for error in errors %}
+                    <div>{{ error }}</div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="form-section">
+            <form method="post">
+                {% csrf_token %}
+
+                {% for field in form %}
+                <div class="form-group">
+                    {{ field.label_tag }}
+                    {{ field }}
+                </div>
+                {% endfor %}
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-calculate">Рассчитать</button>
+                    <!-- Кнопка возврата на страницу партнеров -->
+                    <a href="{% url 'partner_list' %}" class="btn btn-back">← Назад к партнерам</a>
+                </div>
+            </form>
+        </div>
+
+        {% if result %}
+        <div class="result-section">
+            <h3>Результат расчета</h3>
+            <div class="result-value">{{ result }} единиц материала</div>
+            <p>Необходимое количество материала с учетом брака</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

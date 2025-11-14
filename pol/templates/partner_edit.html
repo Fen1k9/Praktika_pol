@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if is_edit %}Редактирование{% else %}Добавление{% endif %} партнера</title>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: white; color: #333; }
+        .header { background: #F4E8D3; padding: 20px; display: flex; align-items: center; gap: 15px; }
+        .logo { height: 40px; }
+        .container { max-width: 600px; margin: 30px auto; padding: 0 20px; }
+        .form-section { margin-bottom: 25px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-weight: 500; }
+        .form-input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; background: #F4E8D3; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .button-group { display: flex; gap: 15px; justify-content: center; margin-top: 30px; }
+        .btn { padding: 12px 30px; border: none; border-radius: 6px; font-weight: 600; text-decoration: none; text-align: center; }
+        .btn-save { background: #67BA80; color: white; }
+        .btn-cancel { background: #F4E8D3; color: #333; }
+        .divider { height: 1px; background: #E8D9C0; margin: 25px 0; }
+        .field-hint { font-size: 12px; color: #666; margin-top: 4px; }
+
+        /* Стили для сообщений */
+        .messages { margin-bottom: 20px; }
+        .message { padding: 12px; margin: 10px 0; border-radius: 4px; font-weight: 500; }
+        .message-error { background: #FFEBEE; color: #C62828; border: 1px solid #EF5350; }
+        .message-warning { background: #FFF8E1; color: #F57F17; border: 1px solid #FFC107; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="{% static 'logo.png' %}" alt="Логотип" class="logo">
+        <h1>«Мастер Пол» - {% if is_edit %}Редактирование{% else %}Добавление{% endif %} партнера</h1>
+    </div>
+
+    <div class="container">
+        <!-- Отображение системных сообщений -->
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message message-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-section">
+                <h2>Наименование</h2>
+                <div class="form-group">
+                    <label>Наименование партнера *</label>
+                    <input type="text" name="name" class="form-input" placeholder="Введите полное наименование"
+                           value="{{ initial_data.name|default:'' }}" required>
+                    <div class="field-hint">Пример: ООО "Стройсервис"</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Тип партнера *</label>
+                        <select name="partner_type" class="form-input" required>
+                            <option value="">Выберите тип</option>
+                            {% for type_value, type_name in PARTNER_TYPES %}
+                            <option value="{{ type_value }}" {% if initial_data.partner_type == type_value %}selected{% endif %}>
+                                {{ type_name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Рейтинг</label>
+                        <input type="number" name="rating" class="form-input" placeholder="0" min="0"
+                               value="{{ initial_data.rating|default:'0' }}" required>
+                        <div class="field-hint">Только целые неотрицательные числа</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="form-section">
+                <h2>Адрес</h2>
+                <div class="form-group">
+                    <label>Регион *</label>
+                    <input type="text" name="region" class="form-input" placeholder="Например: Московская область"
+                           value="{{ initial_data.region|default:'' }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Населенный пункт *</label>
+                    <input type="text" name="locality" class="form-input" placeholder="Например: Москва"
+                           value="{{ initial_data.locality|default:'' }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Улица *</label>
+                    <input type="text" name="street" class="form-input" placeholder="Например: Ленина"
+                           value="{{ initial_data.street|default:'' }}" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Дом *</label>
+                        <input type="text" name="house" class="form-input" placeholder="Например: 15 или 15А"
+                               value="{{ initial_data.house|default:'' }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Почтовый индекс *</label>
+                        <input type="text" name="postal_index" class="form-input" placeholder="Например: 123456"
+                               value="{{ initial_data.postal_index|default:'' }}" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="form-section">
+                <div class="form-group">
+                    <label>ФИО директора *</label>
+                    <input type="text" name="director_full_name" class="form-input" placeholder="Фамилия Имя Отчество"
+                           value="{{ initial_data.director_full_name|default:'' }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Телефон *</label>
+                    <input type="text" name="phone" class="form-input" placeholder="+7 XXX XXX-XX-XX"
+                           value="{{ initial_data.phone|default:'' }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" name="email" class="form-input" placeholder="example@mail.ru"
+                           value="{{ initial_data.email|default:'' }}" required>
+                    <div class="field-hint">Обязательно должен содержать символ @</div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-save">Сохранить</button>
+                <a href="{% url 'partner_list' %}" class="btn btn-cancel">Отмена</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

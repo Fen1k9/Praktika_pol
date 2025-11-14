@@ -1,0 +1,167 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>История продаж - {{ partner.name }}</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: white;
+            color: #333;
+        }
+        .header {
+            background: #F4E8D3;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid #E8D9C0;
+        }
+        .logo {
+            height: 40px;
+        }
+        .header-content {
+            flex-grow: 1;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 0 5px 0;
+        }
+        .subtitle {
+            font-size: 18px;
+            font-weight: 500;
+            margin: 0;
+            color: #666;
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .partner-name {
+            background: #F4E8D3;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .sales-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .sales-table th {
+            background: #67BA80;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .sales-table td {
+            padding: 15px;
+            border-bottom: 1px solid #E8D9C0;
+            font-size: 14px;
+        }
+        .sales-table tr:last-child td {
+            border-bottom: none;
+        }
+        .sales-table tr:hover {
+            background: #F9F5ED;
+        }
+        .close-btn {
+            background: #67BA80;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Segoe UI';
+            display: block;
+            margin: 0 auto;
+            transition: background 0.3s ease;
+        }
+        .close-btn:hover {
+            background: #5aa870;
+        }
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-style: italic;
+        }
+        .table-container {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="{% static 'logo.png' %}" alt="Логотип" class="logo">
+        <div class="header-content">
+            <h1>«Мастер Пол»</h1>
+            <div class="subtitle">История продаж</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="partner-name">
+            {{ partner.name }}
+        </div>
+
+        <div class="table-container">
+            <table class="sales-table">
+                <thead>
+                    <tr>
+                        <th>Наименование продукции</th>
+                        <th>Количество</th>
+                        <th>Дата продажи</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if sales %}
+                        {% for sale in sales %}
+                        <tr>
+                            <td>{{ sale.product.name }}</td>
+                            <td>{{ sale.quantity }}</td>
+                            <td>{{ sale.sale_date|date:"d.m.Y" }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="3" class="no-data">
+                                Нет данных о продажах
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <button class="close-btn" onclick="window.close()">Закрыть</button>
+    </div>
+
+    <script>
+        // Автоматическое открытие в новом окне с правильными размерами
+        if (window.opener) {
+            // Если окно было открыто через window.open, настраиваем размеры
+            window.resizeTo(1000, 700);
+            window.moveTo(
+                (screen.width - 1000) / 2,
+                (screen.height - 700) / 2
+            );
+        }
+    </script>
+</body>
+</html>
